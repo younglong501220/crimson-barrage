@@ -76,6 +76,8 @@ export const ArcadeCabinet: React.FC = () => {
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showTouchControls, setShowTouchControls] = useState(false);
+  // 手機／平板上機台資訊面板（分數、連擊、設定）預設收起，讓觸控搖桿緊接在遊戲畫面下方
+  const [panelOpen, setPanelOpen] = useState(false);
 
   // Input states
   const inputsRef = useRef<InputState>({
@@ -312,11 +314,11 @@ export const ArcadeCabinet: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#07070b] text-neutral-100 flex flex-col items-center justify-center p-2 md:p-6 select-none font-mono">
       {/* Top Arcade Header Bar */}
-      <header className="w-full max-w-5xl flex items-center justify-between pb-3 mb-2 border-b border-neutral-800 text-xs">
+      <header className="cb-header w-full max-w-5xl flex items-center justify-between pb-3 mb-2 border-b border-neutral-800 text-xs">
         <div className="flex items-center gap-3">
           <div className="w-3 h-3 rounded-full bg-red-500 animate-ping" />
           <span className="font-bold text-sm tracking-widest text-red-500 glow-red">
-            緋紅彈幕 CRIMSON BARRAGE
+            緋紅彈幕<span className="hidden sm:inline"> CRIMSON BARRAGE</span>
           </span>
           <span className="hidden sm:inline-block text-neutral-500">·</span>
           <span className="hidden sm:inline-block text-neutral-400">ORIGINAL DANMAKU ARCADE</span>
@@ -339,18 +341,22 @@ export const ArcadeCabinet: React.FC = () => {
 
           <button
             onClick={() => setShowGuide(true)}
+            title="心法指南"
+            aria-label="心法指南"
             className="flex items-center gap-1 px-2.5 py-1 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 transition-colors"
           >
             <HelpCircle size={14} className="text-amber-400" />
-            <span className="text-xs">心法指南</span>
+            <span className="text-xs hidden sm:inline">心法指南</span>
           </button>
 
           <button
             onClick={() => setShowLeaderboard(true)}
+            title="排行榜"
+            aria-label="排行榜"
             className="flex items-center gap-1 px-2.5 py-1 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 transition-colors"
           >
             <Trophy size={14} className="text-yellow-400" />
-            <span className="text-xs">排行榜</span>
+            <span className="text-xs hidden sm:inline">排行榜</span>
           </button>
 
           <button
@@ -367,7 +373,7 @@ export const ArcadeCabinet: React.FC = () => {
       <div className="relative flex flex-col lg:flex-row items-center justify-center gap-4 bg-gradient-to-b from-[#161622] to-[#0c0c14] border-2 border-neutral-700 rounded-2xl p-3 md:p-5 arcade-glow max-w-5xl w-full">
         
         {/* Game Monitor Screen (Tate Ratio: 520x720) */}
-        <div className="relative w-full max-w-[520px] aspect-[520/720] bg-black border-2 border-neutral-600 rounded-lg overflow-hidden shadow-2xl flex items-center justify-center">
+        <div className="cb-monitor relative w-full max-w-[520px] aspect-[520/720] bg-black border-2 border-neutral-600 rounded-lg overflow-hidden shadow-2xl flex items-center justify-center">
           
           <canvas
             ref={canvasRef}
@@ -666,8 +672,18 @@ export const ArcadeCabinet: React.FC = () => {
           )}
         </div>
 
+        {/* 手機／平板：機台資訊面板的收合鈕（電腦版不顯示） */}
+        <button
+          type="button"
+          onClick={() => setPanelOpen((v) => !v)}
+          aria-expanded={panelOpen}
+          className="lg:hidden w-full min-h-[40px] rounded-lg bg-neutral-950/80 border border-neutral-800 text-[11px] text-cyan-300 tracking-wider flex items-center justify-center gap-1.5"
+        >
+          {panelOpen ? '收起機台資訊與設定 ▲' : '機台資訊與設定（分數、自動射擊、觸控鍵）▼'}
+        </button>
+
         {/* --- ARCADE SIDE PANEL HUD (Desktop & Tablet) --- */}
-        <div className="w-full lg:w-72 flex flex-col justify-between bg-neutral-950/80 border border-neutral-800 rounded-xl p-4 text-xs space-y-4">
+        <div className={`w-full lg:w-72 ${panelOpen ? 'flex' : 'hidden'} lg:flex flex-col justify-between bg-neutral-950/80 border border-neutral-800 rounded-xl p-4 text-xs space-y-4`}>
           <div>
             {/* Logo lockup */}
             <div className="text-center pb-3 border-b border-neutral-800">
@@ -852,7 +868,7 @@ export const ArcadeCabinet: React.FC = () => {
 
       {/* Touch Screen Virtual Joystick & Buttons (Shows on mobile or when toggled) */}
       {showTouchControls && (
-        <div className="w-full max-w-[520px] mt-2">
+        <div className="cb-touch w-full max-w-[520px] mt-2">
           <TouchControls
             onMoveChange={handleTouchMoveChange}
             onShootChange={handleTouchShootChange}

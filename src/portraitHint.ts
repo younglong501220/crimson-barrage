@@ -1,0 +1,53 @@
+// 直式遊戲用：手機橫放時顯示「請直向遊玩」提示；轉回直向自動消失，也可以按「仍要橫向遊玩」關掉。
+// 只在觸控裝置上出現，電腦版不受影響。
+const KEY = 'portraitHintDismissed';
+const mq = typeof window !== 'undefined' && window.matchMedia
+  ? window.matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 600px)')
+  : null;
+
+function dismissed(): boolean {
+  try { return sessionStorage.getItem(KEY) === '1'; } catch { return false; }
+}
+
+if (mq && typeof document !== 'undefined') {
+  const el = document.createElement('div');
+  el.id = 'portrait-hint';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `
+    <div class="rh-card">
+      <svg class="rh-icon" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+        <rect x="8" y="20" width="44" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="46" cy="32" r="2" fill="currentColor"/>
+        <path d="M50 30a18 18 0 0 1-8 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M44 50l-3-3 4-1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="rh-title">請將手機轉回直向</p>
+      <p class="rh-sub">這款是直式遊戲，直向畫面更大、按鈕更好按</p>
+      <button type="button" class="rh-btn">仍要橫向遊玩</button>
+    </div>`;
+  const style = document.createElement('style');
+  style.textContent = `
+    #portrait-hint{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;
+      background:rgba(8,10,18,.88);color:#fff;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;
+      -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:24px;text-align:center}
+    #portrait-hint.show{display:flex}
+    #portrait-hint .rh-card{max-width:280px}
+    #portrait-hint .rh-icon{animation:rh-turn 2.4s ease-in-out infinite;transform-origin:50% 50%;margin:0 auto 12px;display:block}
+    #portrait-hint .rh-title{font-size:20px;font-weight:700;margin:0 0 6px}
+    #portrait-hint .rh-sub{font-size:14px;opacity:.8;margin:0 0 20px}
+    #portrait-hint .rh-btn{min-height:44px;padding:0 20px;border-radius:22px;border:1px solid rgba(255,255,255,.5);
+      background:transparent;color:#fff;font-size:15px}
+    @keyframes rh-turn{0%,20%{transform:rotate(0)}50%,70%{transform:rotate(90deg)}100%{transform:rotate(0)}}
+    @media (prefers-reduced-motion: reduce){#portrait-hint .rh-icon{animation:none}}`;
+  const update = () => el.classList.toggle('show', mq.matches && !dismissed());
+  el.querySelector('button')!.addEventListener('click', () => {
+    try { sessionStorage.setItem(KEY, '1'); } catch { /* ignore */ }
+    update();
+  });
+  const mount = () => { document.head.appendChild(style); document.body.appendChild(el); update(); };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  if (mq.addEventListener) mq.addEventListener('change', update); else mq.addListener(update);
+}
+
+export {};
