@@ -3,18 +3,18 @@ import { ShipConfig, ShipType } from '../types/game';
 export const SHIPS: Record<ShipType, ShipConfig> = {
   TYPE_A: {
     id: 'TYPE_A',
-    name: 'DO-N82 [赤・紅蜂]',
+    name: 'DO-N82 [赤・紅翼]',
     subName: 'HIGH SPEED / WIDE SHOT',
     color: '#ee1133',
     accentColor: '#ffbb00',
     speed: 5.4,
     focusSpeed: 2.2,
     shotType: '3-Way Vulcan / Micro Laser',
-    description: '經典紅色蜂型主戰機。機動性頂尖，廣角扇形機砲適合清雜兵，雷射極具穿透力。'
+    description: '經典紅色翼型主戰機。機動性頂尖，廣角扇形機砲適合清雜兵，雷射極具穿透力。'
   },
   TYPE_B: {
     id: 'TYPE_B',
-    name: 'DO-P24 [綠・碧蜂]',
+    name: 'DO-P24 [綠・碧翼]',
     subName: 'BALANCED / TARGETING',
     color: '#00cc66',
     accentColor: '#00ffff',
@@ -25,7 +25,7 @@ export const SHIPS: Record<ShipType, ShipConfig> = {
   },
   TYPE_C: {
     id: 'TYPE_C',
-    name: 'DO-S55 [藍・蒼蜂]',
+    name: 'DO-S55 [藍・蒼翼]',
     subName: 'HEAVY FIREPOWER / HYPER BEAM',
     color: '#2277ff',
     accentColor: '#ff00aa',

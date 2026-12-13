@@ -316,10 +316,10 @@ export const ArcadeCabinet: React.FC = () => {
         <div className="flex items-center gap-3">
           <div className="w-3 h-3 rounded-full bg-red-500 animate-ping" />
           <span className="font-bold text-sm tracking-widest text-red-500 glow-red">
-            怒首領蜂 DODONPACHI
+            緋紅彈幕 CRIMSON BARRAGE
           </span>
           <span className="hidden sm:inline-block text-neutral-500">·</span>
-          <span className="hidden sm:inline-block text-neutral-400">CAVE DANMAKU TRIBUTE</span>
+          <span className="hidden sm:inline-block text-neutral-400">ORIGINAL DANMAKU ARCADE</span>
         </div>
 
         {/* Global Controls & Modals */}
@@ -409,13 +409,13 @@ export const ArcadeCabinet: React.FC = () => {
             <div className="absolute inset-0 z-30 bg-black/85 flex flex-col items-center justify-between p-6 text-center backdrop-blur-sm">
               <div className="pt-8">
                 <div className="inline-block px-3 py-1 mb-2 bg-red-950/60 border border-red-500/40 rounded text-[11px] text-red-400 tracking-widest uppercase">
-                  CAVE Danmaku Homage
+                  Original Danmaku Arcade
                 </div>
                 <h1 className="text-5xl md:text-6xl font-black text-red-500 glow-red tracking-wider font-mono">
-                  怒首領蜂
+                  緋紅彈幕
                 </h1>
                 <div className="text-sm font-bold tracking-widest text-cyan-400 glow-cyan mt-1">
-                  DODONPACHI - DANMAKU HELL
+                  CRIMSON BARRAGE - DANMAKU HELL
                 </div>
                 <p className="text-xs text-neutral-400 mt-3 max-w-xs mx-auto leading-relaxed">
                   極限 2.5px 微操判定 · 擦彈火花倍率 · 萬花筒幾何彈幕
@@ -623,7 +623,7 @@ export const ArcadeCabinet: React.FC = () => {
                 <div className="text-amber-400 font-black text-3xl md:text-4xl glow-gold mb-1">
                   全領域彈幕壓制！
                 </div>
-                <div className="text-xs text-neutral-300">緋蜂要塞全面癱瘓 · 頂尖彈幕大師</div>
+                <div className="text-xs text-neutral-300">緋翼要塞全面癱瘓 · 頂尖彈幕大師</div>
               </div>
 
               <div className="w-full max-w-xs bg-neutral-900/80 border border-yellow-600/50 rounded-xl p-4 text-left space-y-2.5 shadow-xl">
@@ -671,7 +671,7 @@ export const ArcadeCabinet: React.FC = () => {
           <div>
             {/* Logo lockup */}
             <div className="text-center pb-3 border-b border-neutral-800">
-              <div className="text-red-500 font-black text-xl glow-red">怒首領蜂</div>
+              <div className="text-red-500 font-black text-xl glow-red">緋紅彈幕</div>
               <div className="text-[10px] text-cyan-400 tracking-widest font-bold">ARCADE TELEMETRY</div>
             </div>
 
@@ -874,8 +874,8 @@ export const ArcadeCabinet: React.FC = () => {
             </button>
 
             <div className="text-center mb-6">
-              <div className="text-xs text-red-400 font-bold tracking-widest uppercase">CAVE Danmaku Mindset</div>
-              <h3 className="text-2xl font-black text-white glow-red">怒首領蜂 · 彈幕微操心法</h3>
+              <div className="text-xs text-red-400 font-bold tracking-widest uppercase">Danmaku Mindset</div>
+              <h3 className="text-2xl font-black text-white glow-red">緋紅彈幕 · 彈幕微操心法</h3>
             </div>
 
             <div className="space-y-4 text-xs leading-relaxed">
@@ -912,7 +912,7 @@ export const ArcadeCabinet: React.FC = () => {
               <div className="bg-neutral-900/80 p-3.5 rounded-xl border border-neutral-800">
                 <div className="font-bold text-yellow-400 text-sm mb-1 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-yellow-400" />
-                  4. 連擊 GPS Chain 與金蜂獎牌
+                  4. 連擊 GPS Chain 與金翼獎牌
                 </div>
                 <p className="text-neutral-300">
                   持續命中敵機會累積 Hit Chain，大幅提升得分倍率（最高乘數可破千）；連續拾取金色蜂型獎牌（Bee Medal）會觸發幾何級數獎勵分數（最高 20,000 分）。

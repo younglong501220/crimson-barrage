@@ -28,7 +28,7 @@ export class DanmakuEngine {
   public player = {
     x: 260,
     y: 630,
-    hitRadius: 2.5, // 2.5px CAVE-accurate micro hitbox!
+    hitRadius: 2.5, // 2.5px arcade-accurate micro hitbox!
     grazeRadius: 22,
     invulnerable: 140,
     shootTimer: 0,
@@ -66,7 +66,7 @@ export class DanmakuEngine {
   public isGameOver = false;
   public isVictory = false;
 
-  // Bee medal chain
+  // Wing medal chain
   private beeMedalChain = 0;
 
   // Warning Banner
@@ -99,7 +99,7 @@ export class DanmakuEngine {
     this.onVictory = onWin;
 
     try {
-      this.highScore = parseInt(localStorage.getItem('dodonpachi_hiscore') || '0', 10);
+      this.highScore = parseInt((localStorage.getItem('crimson_barrage_hiscore') ?? localStorage.getItem('dodonpachi_hiscore')) || '0', 10);
     } catch {
       this.highScore = 0;
     }
@@ -212,7 +212,7 @@ export class DanmakuEngine {
           x,
           y,
           type: 'boss',
-          name: isStage2 ? '超弩級機動要塞 [緋蜂・HIBACHI]' : '重裝空母 [雷電・RAIDEN]',
+          name: isStage2 ? '超弩級機動要塞 [緋翼・SCARLET]' : '重裝空母 [蒼穹・SKYFORT]',
           hp: isStage2 ? 1800 : 1300,
           maxHp: isStage2 ? 1800 : 1300,
           radius: 54,
@@ -495,7 +495,7 @@ export class DanmakuEngine {
           this.spawnRing(en.x, en.y, 10, 2.2, '#ff3366', 3.5);
         }
       } else if (en.type === 'boss') {
-        // Boss Behavior & CAVE Danmaku Patterns
+        // Boss Behavior & Danmaku Patterns
         if (en.y < (en.targetY || 135)) {
           en.y += 1.4;
         } else {
@@ -535,7 +535,7 @@ export class DanmakuEngine {
     const bx = boss.x;
     const by = boss.y + 16;
 
-    // Phase 1: Classic DoDonPachi Rotating Chrysanthemum Petals (萬花筒雙螺旋菊花花瓣彈)
+    // Phase 1: Classic Rotating Chrysanthemum Petals (萬花筒雙螺旋菊花花瓣彈)
     if (phase === 1) {
       // Clockwise 4-arm rotating spiral
       if (t % 5 === 0) {
@@ -626,7 +626,7 @@ export class DanmakuEngine {
       }
     }
 
-    // Phase 3: Enraged Danmaku Hell (狂暴怒首領蜂 - 萬花筒幾何擴散與正弦波花瓣)
+    // Phase 3: Enraged Danmaku Hell (狂暴緋紅彈幕 - 萬花筒幾何擴散與正弦波花瓣)
     else if (phase === 3) {
       // 12-way kaleidoscope twisting petals
       if (t % 6 === 0) {
@@ -746,7 +746,7 @@ export class DanmakuEngine {
         this.chainTimer = Math.min(this.maxChainTimer, this.chainTimer + 10);
       }
 
-      // 2. Hitbox Detection (2.5px CAVE CORE HITBOX!)
+      // 2. Hitbox Detection (2.5px CORE HITBOX!)
       if (this.player.invulnerable <= 0 && dist < this.player.hitRadius + b.radius) {
         this.playerHit();
         break;
@@ -930,7 +930,7 @@ export class DanmakuEngine {
     if (this.score > this.highScore) {
       this.highScore = this.score;
       try {
-        localStorage.setItem('dodonpachi_hiscore', this.highScore.toString());
+        localStorage.setItem('crimson_barrage_hiscore', this.highScore.toString());
       } catch {}
     }
   }
@@ -1105,7 +1105,7 @@ export class DanmakuEngine {
       }
     }
 
-    // Enemy Danmaku Bullets (CAVE Contrast Glow)
+    // Enemy Danmaku Bullets (Contrast Glow)
     for (const b of this.enemyBullets) {
       this.drawDanmakuBullet(ctx, b);
     }
@@ -1194,7 +1194,7 @@ export class DanmakuEngine {
     ctx.closePath();
     ctx.fill();
 
-    // --- CAVE Micro Hitbox (2.5px Core) ---
+    // --- Micro Hitbox (2.5px Core) ---
     // Outer white dot
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
@@ -1271,7 +1271,7 @@ export class DanmakuEngine {
       ctx.fillStyle = '#ff3300';
       ctx.fillRect(-3, 6, 6, 20); // Gun barrel
     } else if (en.type === 'boss') {
-      // EMPRESS HIBACHI / CAVE GOLDEN FORTRESS
+      // EMPRESS SCARLET / GOLDEN FORTRESS
       ctx.shadowColor = en.color || '#ffbb00';
       ctx.shadowBlur = 18;
 
@@ -1375,7 +1375,7 @@ export class DanmakuEngine {
       ctx.textBaseline = 'middle';
       ctx.fillText('B', 0, 1);
     } else if (item.type === 'bee_medal') {
-      // Golden Bee Medal (CAVE Signature Hachi Medal)
+      // Golden Wing Medal
       const scale = 1 + Math.sin(item.pulseTimer * 0.1) * 0.15;
       ctx.scale(scale, scale);
 
@@ -1387,7 +1387,7 @@ export class DanmakuEngine {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Bee icon silhouette
+      // Wing icon silhouette
       ctx.fillStyle = '#332200';
       ctx.beginPath();
       ctx.arc(0, -2, 5, 0, Math.PI * 2);

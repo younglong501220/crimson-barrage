@@ -1,6 +1,6 @@
 /**
  * Web Audio API Sound Synthesizer & Arcade BGM Generator
- * Recreates 90s CAVE arcade FM sound effects and driving techno BGM
+ * Recreates 90s arcade FM sound effects and driving techno BGM
  * with zero external audio assets.
  */
 
@@ -379,7 +379,7 @@ export class SoundSystem {
       hatSource.stop(now + (isAccent ? 0.09 : 0.04));
     }
 
-    // 3. Fast rolling arcade synth bassline (DoDonPachi style minor progression)
+    // 3. Fast rolling arcade synth bassline (arcade style minor progression)
     // Scale: D minor / F minor driving bass
     const bassScale = [73.42, 73.42, 82.41, 73.42, 87.31, 73.42, 98.0, 110.0];
     const bassFreq = bassScale[step % bassScale.length];

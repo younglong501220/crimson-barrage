@@ -1,6 +1,6 @@
 import { LeaderboardEntry, ShipType } from '../types/game';
 
-const STORAGE_KEY = 'dodonpachi_leaderboard';
+const STORAGE_KEY = 'crimson_barrage_leaderboard';
 
 export function getRankGrade(score: number, graze: number, chain: number): LeaderboardEntry['rank'] {
   if (score >= 500000 || (score >= 350000 && graze >= 120)) return 'S+';
@@ -55,7 +55,7 @@ export function saveLeaderboardEntry(
 function getDefaultLeaderboard(): LeaderboardEntry[] {
   return [
     { id: '1', date: 'TOP ACE', ship: 'TYPE_A', score: 654200, maxChain: 248, graze: 185, stage: 2, rank: 'S+' },
-    { id: '2', date: 'CAVE PILOT', ship: 'TYPE_C', score: 489000, maxChain: 192, graze: 142, stage: 2, rank: 'S' },
+    { id: '2', date: 'ARCADE PILOT', ship: 'TYPE_C', score: 489000, maxChain: 192, graze: 142, stage: 2, rank: 'S' },
     { id: '3', date: 'DANMAKU MASTER', ship: 'TYPE_B', score: 320500, maxChain: 135, graze: 96, stage: 1, rank: 'A' },
     { id: '4', date: 'COLONEL', ship: 'TYPE_A', score: 184000, maxChain: 88, graze: 64, stage: 1, rank: 'B' },
   ];
